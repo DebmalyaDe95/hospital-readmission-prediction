@@ -1,0 +1,32 @@
+{
+  "rows": 101766,
+  "columns": 50,
+  "unique_patients": 71518,
+  "duplicates": 0,
+  "duplicate_encounter_ids": 0,
+  "outcomes": {
+    "NO": 54864,
+    ">30": 35545,
+    "<30": 11357
+  },
+  "excluded_scenario_rows": 2423,
+  "post_exclusion_outcomes": {
+    "NO": 52527,
+    ">30": 35502,
+    "<30": 11314
+  },
+  "blank_cells": 0,
+  "question_mark_top": {
+    "weight": 98569,
+    "medical_specialty": 49949,
+    "payer_code": 40256,
+    "race": 2273,
+    "diag_3": 1423
+  },
+  "join_rows": 101766,
+  "blank_lookup_descriptions": {
+    "admission_type": 5291,
+    "discharge_disposition": 3691,
+    "admission_source": 6781
+  }
+}
