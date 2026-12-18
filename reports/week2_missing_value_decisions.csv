@@ -1,0 +1,11 @@
+column,question_mark_count,question_mark_pct,decision,reason
+race,2273,2.23,Replace ? with Missing,Keep the encounter for subgroup review.
+weight,98569,96.86,Drop column,96.86% of raw encounters have ?.
+payer_code,40256,39.56,Replace ? with Missing,Retain as a category; review fairness implications.
+medical_specialty,49949,49.08,Replace ? with Missing,Retain; rare values will be grouped by the encoder.
+diag_1,21,0.02,Map ? to Missing diagnosis group,Keep the encounter and make missing diagnosis explicit.
+diag_2,358,0.35,Map ? to Missing diagnosis group,Keep the encounter and make missing diagnosis explicit.
+diag_3,1423,1.4,Map ? to Missing diagnosis group,Keep the encounter and make missing diagnosis explicit.
+gender,0,0.0,Replace Unknown/Invalid with Missing (3 rows),Retain rare values as an explicit category.
+examide,0,0.0,Drop constant column,A single-value field has no variation for this analysis.
+citoglipton,0,0.0,Drop constant column,A single-value field has no variation for this analysis.

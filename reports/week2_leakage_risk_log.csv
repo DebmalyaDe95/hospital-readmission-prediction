@@ -1,0 +1,55 @@
+field,risk,known_at_discharge,action
+encounter_id,Identifier and ordering proxy.,Not a predictor,Keep as row ID; exclude from features.
+patient_nbr,Model may memorize patients.,Not a predictor,Use only as grouping key.
+race,Check when this field is available in the discharge workflow.,Candidate; verify,Keep only after documenting timing.
+gender,Check when this field is available in the discharge workflow.,Candidate; verify,Keep only after documenting timing.
+age,Check when this field is available in the discharge workflow.,Candidate; verify,Keep only after documenting timing.
+weight,96.86% question-mark missingness.,Unclear,Drop column.
+admission_type_id,Check when this field is available in the discharge workflow.,Candidate; verify,Keep only after documenting timing.
+discharge_disposition_id,Death/hospice codes can imply that readmission is impossible; approval pending.,High risk,Candidate exclusions are logged; review discharge_group before Week 3.
+admission_source_id,Check when this field is available in the discharge workflow.,Candidate; verify,Keep only after documenting timing.
+time_in_hospital,Check when this field is available in the discharge workflow.,Candidate; verify,Keep only after documenting timing.
+payer_code,Check when this field is available in the discharge workflow.,Candidate; verify,Keep only after documenting timing.
+medical_specialty,Check when this field is available in the discharge workflow.,Candidate; verify,Keep only after documenting timing.
+num_lab_procedures,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+num_procedures,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+num_medications,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+number_outpatient,"Counts must represent prior use, not future visits.","Yes, prior-year indicators",Use source prior-year fields only.
+number_emergency,"Counts must represent prior use, not future visits.","Yes, prior-year indicators",Use source prior-year fields only.
+number_inpatient,"Counts must represent prior use, not future visits.","Yes, prior-year indicators",Use source prior-year fields only.
+diag_1,Final diagnosis may be entered after discharge; timestamps absent.,Unsure,Group codes; confirm timing with mentor.
+diag_2,Final diagnosis may be entered after discharge; timestamps absent.,Unsure,Group codes; confirm timing with mentor.
+diag_3,Final diagnosis may be entered after discharge; timestamps absent.,Unsure,Group codes; confirm timing with mentor.
+number_diagnoses,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+max_glu_serum,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+A1Cresult,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+metformin,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+repaglinide,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+nateglinide,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+chlorpropamide,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+glimepiride,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+acetohexamide,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+glipizide,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+glyburide,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+tolbutamide,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+pioglitazone,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+rosiglitazone,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+acarbose,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+miglitol,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+troglitazone,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+tolazamide,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+examide,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+citoglipton,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+insulin,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+glyburide-metformin,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+glipizide-metformin,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+glimepiride-pioglitazone,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+metformin-rosiglitazone,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+metformin-pioglitazone,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+change,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+diabetesMed,Test/treatment recording time is not supplied.,Unsure,Candidate feature; verify availability by discharge.
+readmitted,Outcome itself.,No,Used only to make target; never a predictor.
+total_encounters_per_patient,Would count future encounters in the full file.,Not applicable / unsure,Do not create/use as a predictor.
+imputer/scaler/encoder,Fitting on validation/test data leaks distribution information.,Not applicable / unsure,Fit inside a Pipeline within each training fold.
+SMOTE/resampling,Resampling before split can move related examples across folds.,Not applicable / unsure,"If used in Week 3, apply only inside training folds."
+discharge_group,Death/hospice categories remain in the full working population pending approval.,Not applicable / unsure,Prepared for review; do not train with it until exclusion decision is confirmed.

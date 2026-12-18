@@ -1,0 +1,3 @@
+scenario,rows,positive_count,positive_pct,used,approval
+All raw encounters,101766,11357,11.16,True,Not supplied
+"Exclude codes 11,13,14,19,20,21",99343,11314,11.39,False,Pending mentor confirmation

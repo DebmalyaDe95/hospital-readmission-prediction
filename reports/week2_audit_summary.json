@@ -1,0 +1,15 @@
+{
+  "exclusions_applied": false,
+  "approval": "Pending mentor confirmation",
+  "rows_before": 101766,
+  "candidate_exclusion_rows": 2423,
+  "working_rows": 101766,
+  "unique_patients": 71518,
+  "positive_count": 11357,
+  "positive_rate_pct": 11.16,
+  "feature_count": 31,
+  "train_rows": 81278,
+  "test_rows": 20488,
+  "fold_count": 5,
+  "processed_table": "data/processed/model_table.csv"
+}

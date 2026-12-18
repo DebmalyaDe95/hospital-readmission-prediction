@@ -1,0 +1,32 @@
+feature,type,logic,rationale,known_at_discharge
+time_in_hospital,numeric,Source value retained after documented missing-value handling.,Candidate encounter context; confirm timing before modeling.,Confirm availability at prediction time; source timestamps are absent.
+num_lab_procedures,numeric,Source value retained after documented missing-value handling.,Candidate encounter context; confirm timing before modeling.,Confirm availability at prediction time; source timestamps are absent.
+num_procedures,numeric,Source value retained after documented missing-value handling.,Candidate encounter context; confirm timing before modeling.,Confirm availability at prediction time; source timestamps are absent.
+num_medications,numeric,Source value retained after documented missing-value handling.,Candidate encounter context; confirm timing before modeling.,Confirm availability at prediction time; source timestamps are absent.
+number_outpatient,numeric,Source value retained after documented missing-value handling.,Candidate encounter context; confirm timing before modeling.,Yes / expected by discharge
+number_emergency,numeric,Source value retained after documented missing-value handling.,Candidate encounter context; confirm timing before modeling.,Yes / expected by discharge
+number_inpatient,numeric,Source value retained after documented missing-value handling.,Candidate encounter context; confirm timing before modeling.,Yes / expected by discharge
+number_diagnoses,numeric,Source value retained after documented missing-value handling.,Candidate encounter context; confirm timing before modeling.,Confirm availability at prediction time; source timestamps are absent.
+total_prior_visits,numeric,"Sum of prior inpatient, outpatient, and emergency visits.",Summarizes prior healthcare use.,Yes / expected by discharge
+age_mid,numeric,Lower age-band endpoint plus 5 years.,Numeric approximation of the recorded age band.,Confirm before modeling
+n_diabetes_meds,numeric,Count of medication fields whose status is not No.,Summarizes treatment burden.,Confirm availability at prediction time; source timestamps are absent.
+n_med_changes,numeric,Count of medication fields marked Up or Down.,Summarizes medication adjustments.,Confirm availability at prediction time; source timestamps are absent.
+race,categorical,Source value retained after documented missing-value handling.,Candidate encounter context; confirm timing before modeling.,Yes / expected by discharge
+gender,categorical,Source value retained after documented missing-value handling.,Candidate encounter context; confirm timing before modeling.,Yes / expected by discharge
+admission_type_id,categorical,Source value retained after documented missing-value handling.,Candidate encounter context; confirm timing before modeling.,Yes / expected by discharge
+admission_source_id,categorical,Source value retained after documented missing-value handling.,Candidate encounter context; confirm timing before modeling.,Yes / expected by discharge
+discharge_group,categorical,Discharge destination grouped using the guide code list.,Summarizes destination and care setting after the stay.,Yes / expected by discharge
+medical_specialty,categorical,Source value retained after documented missing-value handling.,Candidate encounter context; confirm timing before modeling.,Yes / expected by discharge
+payer_code,categorical,Source value retained after documented missing-value handling.,Candidate encounter context; confirm timing before modeling.,Yes / expected by discharge
+diag_1_group,categorical,Broad group for primary diagnosis using integer part of ICD-9 code.,Candidate encounter context; confirm timing before modeling.,Unsure; final coding time is not supplied.
+diag_2_group,categorical,Broad group for secondary diagnosis using integer part of ICD-9 code.,Candidate encounter context; confirm timing before modeling.,Unsure; final coding time is not supplied.
+diag_3_group,categorical,Broad group for third diagnosis using integer part of ICD-9 code.,Candidate encounter context; confirm timing before modeling.,Unsure; final coding time is not supplied.
+los_band,categorical,"Stay grouped as 1-2, 3-5, 6-8, or 9+ days.",Provides a readable stay-length category.,Confirm availability at prediction time; source timestamps are absent.
+a1c_group,categorical,None→Not measured; Norm→Normal; >7 and >8→High.,Summarizes A1C level and whether it was measured.,Confirm availability at prediction time; source timestamps are absent.
+max_glu_serum,categorical,Source value retained after documented missing-value handling.,Candidate encounter context; confirm timing before modeling.,Confirm availability at prediction time; source timestamps are absent.
+insulin,categorical,Source value retained after documented missing-value handling.,Candidate encounter context; confirm timing before modeling.,Confirm availability at prediction time; source timestamps are absent.
+had_prior_inpatient,binary flag,1 when prior inpatient count is greater than 0.,Marks prior inpatient use.,Yes / expected by discharge
+had_prior_emergency,binary flag,1 when prior emergency count is greater than 0.,Marks prior emergency use.,Yes / expected by discharge
+on_insulin,binary flag,1 when insulin status is not No.,Indicates recorded insulin treatment.,Confirm availability at prediction time; source timestamps are absent.
+on_diabetes_med,binary flag,1 when diabetesMed is Yes.,Indicates recorded diabetes medication use.,Confirm availability at prediction time; source timestamps are absent.
+med_changed,binary flag,1 when change is Ch.,Indicates a recorded treatment change.,Confirm availability at prediction time; source timestamps are absent.
