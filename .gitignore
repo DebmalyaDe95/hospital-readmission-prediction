@@ -8,3 +8,13 @@ __pycache__/
 *.db
 
 # Source CSV datasets under data/ are intentionally included in this project.
+# Python environment
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Private datasets and databases
+data/raw/
+data/processed/
+*.db
