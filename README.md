@@ -26,3 +26,12 @@ The supplied source CSVs are included in this local Git repository. The local SQ
 `notebooks/week2_features.ipynb` prepares the binary target, records the optional exclusion scenario, handles missing markers, groups the three diagnosis fields, builds candidate features, logs leakage risks, creates a patient-level hold-out and five training folds, and checks train-only preprocessing. It does not train a model.
 
 Week 2 artifacts are saved in `reports/`: cleaning summary, population log, missing-value decisions, numeric review, feature dictionary, leakage risk log, validation design note, and audit summary. `data/processed/model_table.csv` is created locally and ignored by Git because it contains patient-level records. The exclusion flag defaults to `False` pending mentor approval.
+## Week 3: baseline and class imbalance
+
+Run Week 2 first to create the private `data/processed/model_table.csv`. Install the dependencies in `requirements.txt` and run `notebooks/week3_baseline.ipynb` from top to bottom. Then run `python src/week3_reports.py` from the project root to refresh the narrative reports.
+
+The notebook checks the stored patient-grouped folds, compares a dummy classifier with plain, balanced and undersampled logistic regression, and evaluates out-of-fold development scores. It selects a threshold using development F1, plots the curves and confusion matrix, reviews coefficients, and saves the selected pipeline locally. The holdout remains unscored.
+
+See `reports/week3/` for the metrics report, imbalance comparison, leakage prevention note, charts, aggregate CSVs and Week 4 handoff. The selected model and its threshold are recorded in `models/week3_baseline_metadata.json`. The fitted `models/week3_baseline.joblib` is ignored by Git.
+
+The Week 2 leakage log flags discharge disposition for review, so Week 3 excludes `discharge_group` from predictors while retaining all encounters. Some feature timestamps remain unverified. The development metrics are not independent test results or clinical validation. Source CSVs were included in the earlier project history, so review that history and sharing permissions before publishing.
