@@ -1,0 +1,5 @@
+feature,status,mean_ap,delta_ap
+discharge_group,already excluded,,
+payer_code,tested,0.19080044054890297,-0.0006202675432522564
+medical_specialty,tested,0.1915632595877667,0.00014255149561148706
+race,tested,0.1914200555233204,-6.52568834830225e-07
