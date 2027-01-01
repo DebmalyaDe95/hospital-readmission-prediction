@@ -35,3 +35,12 @@ The notebook checks the stored patient-grouped folds, compares a dummy classifie
 See `reports/week3/` for the metrics report, imbalance comparison, leakage prevention note, charts, aggregate CSVs and Week 4 handoff. The selected model and its threshold are recorded in `models/week3_baseline_metadata.json`. The fitted `models/week3_baseline.joblib` is ignored by Git.
 
 The Week 2 leakage log flags discharge disposition for review, so Week 3 excludes `discharge_group` from predictors while retaining all encounters. Some feature timestamps remain unverified. The development metrics are not independent test results or clinical validation. Source CSVs were included in the earlier project history, so review that history and sharing permissions before publishing.
+## Week 4: XGBoost, calibration and SHAP
+
+Run Weeks 2 and 3 first to create the private model table and local Week 3 pipeline. Install the updated requirements, then open `notebooks/week4_xgboost.ipynb`. The notebook reuses saved results when available. Set `REUSE_RESULTS = False` for a full rerun. The full search uses 25 settings across five patient-grouped folds.
+
+The prewritten decision rule retained the logistic baseline. XGBoost won four folds but its mean AP gain was below 0.005. The calibration comparison found very small differences, so the prewritten tolerance retained raw scores. The threshold was selected on development F1.
+
+See `reports/week4/` for the comparison, calibration, SHAP, subgroup and leakage reports and aggregate outputs. The local model and metadata are in `models/`. Patient-level OOF scores and fitted model files are ignored by Git. The holdout remains unscored pending mentor sign-off. Use `evaluate_holdout_once` only after that sign-off and after freezing all choices.
+
+The tuned XGBoost candidate is also saved locally as `models/week4_tuned_xgboost.joblib`. Both fitted model files are ignored by Git.
