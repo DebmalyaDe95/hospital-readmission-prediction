@@ -8,3 +8,11 @@ sqlalchemy
 scikit-learn
 openpyxl
 reportlab
+
+imbalanced-learn
+joblib
+threadpoolctl
+
+# Week 4 boosting and explainability
+xgboost==3.2.0
+shap==0.54.1
